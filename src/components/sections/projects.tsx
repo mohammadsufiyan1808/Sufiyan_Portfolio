@@ -47,6 +47,8 @@ function ProjectCard({ project, index }: { project: Project; index: number }) {
               <MagneticButton intensity={0.2}>
                 <a
                   href={project.github}
+                  target="_blank"
+                  rel="noopener noreferrer"
                   className="inline-flex items-center gap-2 rounded-full border border-border/50 bg-background/50 backdrop-blur-md px-4 lg:px-5 py-2.5 text-sm font-medium text-foreground transition-colors hover:bg-background/80 hover:text-primary whitespace-nowrap"
                 >
                   <Code2 size={16} />
@@ -56,6 +58,8 @@ function ProjectCard({ project, index }: { project: Project; index: number }) {
               <MagneticButton intensity={0.2}>
                 <a
                   href={project.demo}
+                  target="_blank"
+                  rel="noopener noreferrer"
                   className="inline-flex items-center gap-2 rounded-full bg-foreground px-4 lg:px-5 py-2.5 text-sm font-medium text-background transition-colors hover:bg-primary hover:text-primary-foreground shadow-xl whitespace-nowrap"
                 >
                   <ExternalLink size={16} />
@@ -102,6 +106,8 @@ function ProjectCard({ project, index }: { project: Project; index: number }) {
           <div className="mt-6 flex flex-col gap-3 min-[420px]:flex-row md:hidden">
             <a
               href={project.github}
+              target="_blank"
+              rel="noopener noreferrer"
               className="inline-flex flex-1 items-center justify-center gap-2 rounded-full border border-border/50 bg-background/40 px-4 py-3 text-sm font-medium text-foreground transition-colors hover:bg-background/70 hover:text-primary"
             >
               <Code2 size={16} />
@@ -109,6 +115,8 @@ function ProjectCard({ project, index }: { project: Project; index: number }) {
             </a>
             <a
               href={project.demo}
+              target="_blank"
+              rel="noopener noreferrer"
               className="inline-flex flex-1 items-center justify-center gap-2 rounded-full bg-foreground px-4 py-3 text-sm font-medium text-background transition-colors hover:bg-primary hover:text-primary-foreground"
             >
               <ExternalLink size={16} />
