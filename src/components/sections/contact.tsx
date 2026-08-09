@@ -141,7 +141,7 @@ export function ContactSection() {
             <motion.div variants={fadeInUp} className="pt-6">
               <MagneticButton intensity={0.2}>
                 <a
-                  href="/Sufiyan Resume SP.pdf"
+                  href="/Mohammad_Sufiyan_Atlan.pdf"
                   target="_blank"
                   rel="noopener noreferrer"
                   className="inline-flex items-center gap-3 rounded-full border border-border/30 bg-background/30 backdrop-blur-sm px-6 py-3 text-sm font-medium text-foreground transition-all duration-500 hover:bg-foreground/5 hover:border-primary/30 hover:text-primary hover:shadow-[0_0_20px_rgba(124,108,246,0.1)]"

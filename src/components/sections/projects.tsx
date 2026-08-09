@@ -26,24 +26,26 @@ function ProjectCard({ project, index }: { project: Project; index: number }) {
         
         {/* Image placeholder */}
         <div className="relative m-2.5 sm:m-3 aspect-video overflow-hidden rounded-[1.15rem] sm:rounded-[1.5rem] bg-card/40 border border-border/10">
-          <Image
-            src={project.image}
-            alt={project.title}
-            fill
-            className="object-cover opacity-80 transition-transform duration-700 group-hover:scale-105"
-          />
-          <div className="absolute inset-0 bg-gradient-to-br from-primary/10 via-transparent to-accent/5 opacity-50 transition-transform duration-700 group-hover:scale-105 mix-blend-overlay" />
-          <div className="absolute inset-0 flex items-center justify-center transition-transform duration-700 group-hover:scale-110 opacity-0 group-hover:opacity-100">
-            <div className="text-center">
-              <div className="mx-auto mb-4 h-14 w-14 rounded-2xl bg-background/50 backdrop-blur-md border border-border/30 flex items-center justify-center shadow-xl">
-                <ArrowUpRight size={24} className="text-primary/70" />
+          <a href={project.demo} target="_blank" rel="noopener noreferrer" className="absolute inset-0 z-0">
+            <Image
+              src={project.image}
+              alt={project.title}
+              fill
+              className="object-cover opacity-80 transition-transform duration-700 group-hover:scale-105"
+            />
+            <div className="absolute inset-0 bg-gradient-to-br from-primary/10 via-transparent to-accent/5 opacity-50 transition-transform duration-700 group-hover:scale-105 mix-blend-overlay" />
+            <div className="absolute inset-0 flex items-center justify-center transition-transform duration-700 group-hover:scale-110 opacity-0 group-hover:opacity-100">
+              <div className="text-center">
+                <div className="mx-auto mb-4 h-14 w-14 rounded-2xl bg-background/50 backdrop-blur-md border border-border/30 flex items-center justify-center shadow-xl">
+                  <ArrowUpRight size={24} className="text-primary/70" />
+                </div>
               </div>
             </div>
-          </div>
+          </a>
 
           {/* Hover overlay */}
-          <div className="absolute inset-0 bg-gradient-to-t from-background/90 via-background/40 to-transparent opacity-0 transition-all duration-500 group-hover:opacity-100 hidden md:flex items-end justify-between p-5 lg:p-6">
-            <div className="flex flex-wrap gap-3 lg:gap-4 translate-y-4 opacity-0 transition-all duration-500 group-hover:translate-y-0 group-hover:opacity-100">
+          <div className="absolute inset-0 bg-gradient-to-t from-background/90 via-background/40 to-transparent opacity-0 transition-all duration-500 group-hover:opacity-100 hidden md:flex items-end justify-between p-5 lg:p-6 pointer-events-none">
+            <div className="flex flex-wrap gap-3 lg:gap-4 translate-y-4 opacity-0 transition-all duration-500 group-hover:translate-y-0 group-hover:opacity-100 pointer-events-auto relative z-10">
               <MagneticButton intensity={0.2}>
                 <a
                   href={project.github}

@@ -68,7 +68,7 @@ export function Navbar() {
           {/* CTA */}
           <div className="hidden lg:flex items-center gap-3 xl:gap-4">
             <motion.a
-              href="/Sufiyan Resume SP.pdf"
+              href="/Mohammad_Sufiyan_Atlan.pdf"
               target="_blank"
               rel="noopener noreferrer"
               initial={{ opacity: 0, scale: 0.9 }}
@@ -127,7 +127,7 @@ export function Navbar() {
               ))}
               <div className="mt-4 sm:mt-8 flex flex-col items-center gap-4 w-full">
                 <motion.a
-                  href="/Sufiyan Resume SP.pdf"
+                  href="/Mohammad_Sufiyan_Atlan.pdf"
                   target="_blank"
                   rel="noopener noreferrer"
                   onClick={() => setMobileOpen(false)}
