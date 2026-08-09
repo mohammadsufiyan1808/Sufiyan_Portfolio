@@ -59,8 +59,8 @@ export interface Project {
   techStack: string[];
   category: string;
   image: string;
-  github: string;
-  demo: string;
+  github?: string;
+  demo?: string;
   featured: boolean;
 }
 
@@ -112,20 +112,6 @@ export const PROJECTS: Project[] = [
     image: "/Wander Hotels.png",
     github: "https://github.com/mohammadsufiyan1808/Project-Wanderlust.git",
     demo: "https://project-wander-hotels.onrender.com/listings",
-    featured: true,
-  },
-  {
-    id: "healthcare-ai",
-    title: "AI Healthcare Monitoring",
-    description:
-      "Data processing pipeline for healthcare patient information extraction and analysis.",
-    longDescription:
-      "Designed a data processing pipeline for healthcare patient information extraction and analysis during a 24-hour hackathon, architecting and delivering a complete AI-powered monitoring solution under tight time constraints.",
-    techStack: ["Python", "Salesforce Agentforce", "REST APIs"],
-    category: "Full Stack",
-    image: "/REQNET.png", // Placeholder image, replace with actual screenshot when ready
-    github: "https://github.com/mohammadsufiyan1808",
-    demo: "#",
     featured: true,
   },
 ];

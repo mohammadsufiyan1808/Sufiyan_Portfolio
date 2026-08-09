@@ -22,54 +22,72 @@ function ProjectCard({ project, index }: { project: Project; index: number }) {
     >
       <div className="relative h-full overflow-hidden rounded-[1.5rem] sm:rounded-[2rem] border border-border/20 bg-background/20 backdrop-blur-md transition-all duration-700 hover:border-primary/30 hover:bg-background/40 hover:shadow-[0_20px_40px_-15px_rgba(124,108,246,0.15)]">
         {/* Glow behind card */}
-        <div className="absolute inset-0 bg-gradient-to-b from-primary/5 to-transparent opacity-0 transition-opacity duration-700 group-hover:opacity-100" />
+        <div className="absolute inset-0 bg-linear-to-b from-primary/5 to-transparent opacity-0 transition-opacity duration-700 group-hover:opacity-100" />
         
         {/* Image placeholder */}
         <div className="relative m-2.5 sm:m-3 aspect-video overflow-hidden rounded-[1.15rem] sm:rounded-[1.5rem] bg-card/40 border border-border/10">
-          <a href={project.demo} target="_blank" rel="noopener noreferrer" className="absolute inset-0 z-0">
-            <Image
-              src={project.image}
-              alt={project.title}
-              fill
-              className="object-cover opacity-80 transition-transform duration-700 group-hover:scale-105"
-            />
-            <div className="absolute inset-0 bg-gradient-to-br from-primary/10 via-transparent to-accent/5 opacity-50 transition-transform duration-700 group-hover:scale-105 mix-blend-overlay" />
-            <div className="absolute inset-0 flex items-center justify-center transition-transform duration-700 group-hover:scale-110 opacity-0 group-hover:opacity-100">
-              <div className="text-center">
-                <div className="mx-auto mb-4 h-14 w-14 rounded-2xl bg-background/50 backdrop-blur-md border border-border/30 flex items-center justify-center shadow-xl">
-                  <ArrowUpRight size={24} className="text-primary/70" />
+          {project.demo ? (
+            <a href={project.demo} target="_blank" rel="noopener noreferrer" className="absolute inset-0 z-0">
+              <Image
+                src={project.image}
+                alt={project.title}
+                fill
+                className="object-cover opacity-80 transition-transform duration-700 group-hover:scale-105"
+              />
+              <div className="absolute inset-0 bg-linear-to-br from-primary/10 via-transparent to-accent/5 opacity-50 transition-transform duration-700 group-hover:scale-105 mix-blend-overlay" />
+              <div className="absolute inset-0 flex items-center justify-center transition-transform duration-700 group-hover:scale-110 opacity-0 group-hover:opacity-100">
+                <div className="text-center">
+                  <div className="mx-auto mb-4 h-14 w-14 rounded-2xl bg-background/50 backdrop-blur-md border border-border/30 flex items-center justify-center shadow-xl">
+                    <ArrowUpRight size={24} className="text-primary/70" />
+                  </div>
                 </div>
               </div>
+            </a>
+          ) : (
+            <div className="absolute inset-0 z-0">
+              <Image
+                src={project.image}
+                alt={project.title}
+                fill
+                className="object-cover opacity-80 transition-transform duration-700 group-hover:scale-105"
+              />
+              <div className="absolute inset-0 bg-linear-to-br from-primary/10 via-transparent to-accent/5 opacity-50 transition-transform duration-700 group-hover:scale-105 mix-blend-overlay" />
             </div>
-          </a>
+          )}
 
           {/* Hover overlay */}
-          <div className="absolute inset-0 bg-gradient-to-t from-background/90 via-background/40 to-transparent opacity-0 transition-all duration-500 group-hover:opacity-100 hidden md:flex items-end justify-between p-5 lg:p-6 pointer-events-none">
-            <div className="flex flex-wrap gap-3 lg:gap-4 translate-y-4 opacity-0 transition-all duration-500 group-hover:translate-y-0 group-hover:opacity-100 pointer-events-auto relative z-10">
-              <MagneticButton intensity={0.2}>
-                <a
-                  href={project.github}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center gap-2 rounded-full border border-border/50 bg-background/50 backdrop-blur-md px-4 lg:px-5 py-2.5 text-sm font-medium text-foreground transition-colors hover:bg-background/80 hover:text-primary whitespace-nowrap"
-                >
-                  <Code2 size={16} />
-                  Code
-                </a>
-              </MagneticButton>
-              <MagneticButton intensity={0.2}>
-                <a
-                  href={project.demo}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center gap-2 rounded-full bg-foreground px-4 lg:px-5 py-2.5 text-sm font-medium text-background transition-colors hover:bg-primary hover:text-primary-foreground shadow-xl whitespace-nowrap"
-                >
-                  <ExternalLink size={16} />
-                  Live Demo
-                </a>
-              </MagneticButton>
+          {(project.github || project.demo) && (
+            <div className="absolute inset-0 bg-gradient-to-t from-background/90 via-background/40 to-transparent opacity-0 transition-all duration-500 group-hover:opacity-100 hidden md:flex items-end justify-between p-5 lg:p-6 pointer-events-none">
+              <div className="flex flex-wrap gap-3 lg:gap-4 translate-y-4 opacity-0 transition-all duration-500 group-hover:translate-y-0 group-hover:opacity-100 pointer-events-auto relative z-10">
+                {project.github && (
+                  <MagneticButton intensity={0.2}>
+                    <a
+                      href={project.github}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center gap-2 rounded-full border border-border/50 bg-background/50 backdrop-blur-md px-4 lg:px-5 py-2.5 text-sm font-medium text-foreground transition-colors hover:bg-background/80 hover:text-primary whitespace-nowrap"
+                    >
+                      <Code2 size={16} />
+                      Code
+                    </a>
+                  </MagneticButton>
+                )}
+                {project.demo && (
+                  <MagneticButton intensity={0.2}>
+                    <a
+                      href={project.demo}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center gap-2 rounded-full bg-foreground px-4 lg:px-5 py-2.5 text-sm font-medium text-background transition-colors hover:bg-primary hover:text-primary-foreground shadow-xl whitespace-nowrap"
+                    >
+                      <ExternalLink size={16} />
+                      Live Demo
+                    </a>
+                  </MagneticButton>
+                )}
+              </div>
             </div>
-          </div>
+          )}
         </div>
 
         {/* Content */}
@@ -98,33 +116,39 @@ function ProjectCard({ project, index }: { project: Project; index: number }) {
             {project.techStack.map((tech) => (
               <span
                 key={tech}
-                className="max-w-full break-words rounded-full border border-border/30 bg-background/30 backdrop-blur-sm px-3 py-1.5 text-[11px] font-medium text-muted-foreground transition-colors group-hover:border-primary/20"
+                className="max-w-full wrap-break-word rounded-full border border-border/30 bg-background/30 backdrop-blur-sm px-3 py-1.5 text-[11px] font-medium text-muted-foreground transition-colors group-hover:border-primary/20"
               >
                 {tech}
               </span>
             ))}
           </div>
 
-          <div className="mt-6 flex flex-col gap-3 min-[420px]:flex-row md:hidden">
-            <a
-              href={project.github}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex flex-1 items-center justify-center gap-2 rounded-full border border-border/50 bg-background/40 px-4 py-3 text-sm font-medium text-foreground transition-colors hover:bg-background/70 hover:text-primary"
-            >
-              <Code2 size={16} />
-              Code
-            </a>
-            <a
-              href={project.demo}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex flex-1 items-center justify-center gap-2 rounded-full bg-foreground px-4 py-3 text-sm font-medium text-background transition-colors hover:bg-primary hover:text-primary-foreground"
-            >
-              <ExternalLink size={16} />
-              Live Demo
-            </a>
-          </div>
+          {(project.github || project.demo) && (
+            <div className="mt-6 flex flex-col gap-3 min-[420px]:flex-row md:hidden">
+              {project.github && (
+                <a
+                  href={project.github}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex flex-1 items-center justify-center gap-2 rounded-full border border-border/50 bg-background/40 px-4 py-3 text-sm font-medium text-foreground transition-colors hover:bg-background/70 hover:text-primary"
+                >
+                  <Code2 size={16} />
+                  Code
+                </a>
+              )}
+              {project.demo && (
+                <a
+                  href={project.demo}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex flex-1 items-center justify-center gap-2 rounded-full bg-foreground px-4 py-3 text-sm font-medium text-background transition-colors hover:bg-primary hover:text-primary-foreground"
+                >
+                  <ExternalLink size={16} />
+                  Live Demo
+                </a>
+              )}
+            </div>
+          )}
         </div>
       </div>
     </motion.div>
